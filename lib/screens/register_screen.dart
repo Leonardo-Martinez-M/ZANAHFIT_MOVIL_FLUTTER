@@ -1,0 +1,21 @@
+import 'package:flutter/material.dart';
+
+class RegisterScreen extends StatelessWidget {
+  const RegisterScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Inicio'),
+        centerTitle: true,
+      ),
+      body: const Center(
+        child: Text(
+          '¡Regístrate!',
+          style: TextStyle(fontSize: 20),
+        ),
+      ),
+    );
+  }
+}
