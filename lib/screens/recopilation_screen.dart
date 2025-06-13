@@ -27,7 +27,7 @@ class _RecopilationScreenState extends State<RecopilationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF6D7A9),
+      backgroundColor: Color.fromARGB(255, 255, 255, 255),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 40.0, vertical: 60),
@@ -53,45 +53,71 @@ class _RecopilationScreenState extends State<RecopilationScreen> {
 
               // Estatura
               TextField(
-                controller: _estaturaController,
-                keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                  labelText: "Estatura (m)",
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  hintText: 'Estatura (m)',
+                  hintStyle: const TextStyle(color: Colors.grey),
+                  filled: true,
+                  fillColor: const Color.fromARGB(255, 233, 233, 233),
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide.none, // sin borde visible
+                  ),
+                  
                 ),
-                onChanged: (_) => _calcularIMC(),
+                controller: _estaturaController,
+                onChanged: (value) => _calcularIMC(),
               ),
+
               const SizedBox(height: 20.0),
 
               // Peso
               TextField(
-                controller: _pesoController,
-                keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                  labelText: "Peso (kg)",
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  hintText: 'Peso (kg)',
+                  hintStyle: const TextStyle(color: Colors.grey),
+                  filled: true,
+                  fillColor: const Color.fromARGB(255, 233, 233, 233),
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide.none, // sin borde visible
+                  ),
                 ),
-                onChanged: (_) => _calcularIMC(),
+                controller: _pesoController,
+                onChanged: (value) => _calcularIMC(),
               ),
               const SizedBox(height: 30.0),
+
+              const SizedBox(height: 20.0),
+
+              // IMC calculado (solo lectura)
+           TextField(
+            controller: _imcController,
+            readOnly: true,
+                decoration: InputDecoration(
+                  hintText: 'Estatura (m)',
+                  hintStyle: const TextStyle(color: Colors.grey),
+                  filled: true,
+                  fillColor: const Color.fromARGB(255, 233, 233, 233),
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide.none, // sin borde visible
+                  ),
+                ),
+              ),
 
               const Text(
                 "Por favor verifica antes de mandar los datos",
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 20.0),
-
-              // IMC calculado (solo lectura)
-              TextField(
-                controller: _imcController,
-                readOnly: true,
-                decoration: const InputDecoration(
-                  labelText: "Tu IMC (Índice de masa corporal)",
-                  border: OutlineInputBorder(),
-                ),
+              SizedBox(
+                height: 40.0,
               ),
-              const SizedBox(height: 30.0),
-
               // Botón continuar
               SizedBox(
                 width: double.infinity,
