@@ -16,9 +16,9 @@ class _SplashScreenState extends State<SplashScreen> {
     Timer(const Duration(seconds: 5), () {
       final bool logeado = true;
       if (logeado) {
-        Navigator.pushReplacementNamed(context, '/home');
+        Navigator.pushReplacementNamed(context, '/recopilation');
       } else {
-        Navigator.pushReplacementNamed(context, '/register');
+        Navigator.pushReplacementNamed(context, '/home');
       }
     });
   }
@@ -36,13 +36,13 @@ class _SplashScreenState extends State<SplashScreen> {
                 Image.asset('assets/logo.png'),
                 const SizedBox(height: 20),
                 RichText(
-                  text: TextSpan(
-                    style: const TextStyle(
+                  text: const TextSpan(
+                    style:  TextStyle(
                       fontSize: 32,
                       fontWeight: FontWeight.bold,
                       fontFamily: 'Roboto', 
                     ),
-                    children: const [
+                    children: [
                       TextSpan(
                         text: 'Zanah',
                         style: TextStyle(color: Color(0xFFF47C20), fontWeight: FontWeight.bold, fontSize: 64),
