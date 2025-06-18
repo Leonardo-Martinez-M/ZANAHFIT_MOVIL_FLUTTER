@@ -16,7 +16,7 @@ class _SplashScreenState extends State<SplashScreen> {
     Timer(const Duration(seconds: 5), () {
       final bool logeado = true;
       if (logeado) {
-        Navigator.pushReplacementNamed(context, '/recopilacion');
+        Navigator.pushReplacementNamed(context, '/login');
       } else {
         Navigator.pushReplacementNamed(context, '/home');
       }
@@ -37,25 +37,20 @@ class _SplashScreenState extends State<SplashScreen> {
                 const SizedBox(height: 20),
                 RichText(
                   text: const TextSpan(
-                    style: TextStyle(
+                    style:  TextStyle(
                       fontSize: 32,
                       fontWeight: FontWeight.bold,
-                      fontFamily: 'Roboto',
+                      fontFamily: 'Roboto', 
                     ),
                     children: [
                       TextSpan(
                         text: 'Zanah',
-                        style: TextStyle(
-                            color: Color(0xFFF47C20),
-                            fontWeight: FontWeight.bold,
-                            fontSize: 64),
+                        style: TextStyle(color: Color(0xFFF47C20), fontWeight: FontWeight.bold, fontSize: 64),
                       ),
                       TextSpan(
                         text: 'Fit',
-                        style: TextStyle(
-                            color: Color(0xFF35654D),
-                            fontWeight: FontWeight.bold,
-                            fontSize: 64),
+                        style:
+                            TextStyle(color: Color(0xFF35654D), fontWeight: FontWeight.bold, fontSize: 64), 
                       ),
                     ],
                   ),

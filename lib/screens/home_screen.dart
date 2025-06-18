@@ -1,28 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+class HomeScreen extends StatelessWidget {
+  final String userEmail;
 
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<HomeScreen> {
-  String _userEmail = '';
-
-  @override
-  void initState() {
-    super.initState();
-    _loadUserEmail();
-  }
-
-  Future<void> _loadUserEmail() async {
-    final prefs = await SharedPreferences.getInstance();
-    setState(() {
-      _userEmail = prefs.getString('email') ?? 'Usuario desconocido';
-    });
-  }
+  const HomeScreen({super.key, required this.userEmail});
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +11,7 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('Inicio'),
         centerTitle: true,
-        backgroundColor: const Color(0xFF33691E), // opcional: color verde ZanahFit
+        backgroundColor: const Color(0xFF33691E), // Color verde ZanahFit
       ),
       body: Center(
         child: Column(
@@ -42,8 +23,11 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             const SizedBox(height: 10),
             Text(
-              _userEmail,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              userEmail.isNotEmpty ? userEmail : 'Usuario desconocido',
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ],
         ),

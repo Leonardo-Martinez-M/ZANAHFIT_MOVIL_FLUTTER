@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:zanah/screens/login_screen.dart';
 import 'package:zanah/screens/recopilation_screen.dart';
 import 'package:zanah/screens/register_screen.dart';
+import 'package:zanah/screens/splash_screen.dart';
 //import 'screens/splash_screen.dart';
 import 'screens/home_screen.dart'; // crea esta después
 import 'package:zanah/screens/racha_screen.dart';
@@ -17,14 +18,15 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Mi App',
-      initialRoute: '/racha',
+      initialRoute: '/splash_screen',
       routes: {
         '/': (context) => const RecopilationScreen(),
-        '/login': (context) => const LoginScreen(),
-        '/register': (context) => const RegisterScreen(),
-        '/home': (context) => const HomeScreen(),
+        // '/login': (context) => const LoginScreen(),
+        // '/register': (context) => const RegisterScreen(),
+        '/splash_creen': (context) => const SplashScreen(),
+        // '/home': (context) => const HomeScreen(),
         '/recopilation': (context) => const RecopilationScreen(),
-        '/racha': (context) => const NewScreen()
+        // '/racha': (context) => const NewScreen()
       },
     );
   }
