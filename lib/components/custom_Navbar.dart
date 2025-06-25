@@ -23,13 +23,13 @@ class CustomBottomNavBar extends StatelessWidget {
         onTap: (index) {
           switch (index) {
             case 0:
-              Navigator.pushReplacementNamed(context, '/default');
+              Navigator.pushReplacementNamed(context, '/alimentos');
               break;
             case 1:
               Navigator.pushReplacementNamed(context, '/default');
               break;
             case 2:
-              Navigator.pushReplacementNamed(context, '/rachaDos');
+              Navigator.pushReplacementNamed(context, '/racha');
               break;
             case 3:
               Navigator.pushReplacementNamed(context, '/default');

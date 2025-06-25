@@ -1,10 +1,10 @@
 int getNavbarRutas(String? route) {
   switch (route) {
-    case '/default':
+    case '/alimentos':
       return 0;
     case '/default':
       return 1;
-    case '/rachaDos':
+    case '/racha':
       return 2;
     case '/default':
       return 3;

@@ -1,14 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:zanah/screens/alimentos_Screen.dart';
 import 'package:zanah/screens/default_screen.dart';
+import 'package:zanah/screens/dieta_semanal_Screen.dart';
 import 'package:zanah/screens/login_screen.dart';
 import 'package:zanah/screens/racha_completa_screen.dart';
 import 'package:zanah/screens/recopilation_screen.dart';
 import 'package:zanah/screens/register_screen.dart';
 //import 'screens/splash_screen.dart';
 import 'screens/home_screen.dart'; // crea esta después
-import 'package:zanah/screens/racha_screen.dart';
 
-void main() {
+void main() async {
+  //Fechas en formato de mexico
+  WidgetsFlutterBinding.ensureInitialized();
+  // Asegura que los widgets estén inicializados
+  // Esta línea es la que resuelve el error:
+  await initializeDateFormatting('es', null);
   runApp(const MyApp());
 }
 
@@ -19,16 +26,18 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Mi App',
-      initialRoute: '/rachaDos',
+      initialRoute: '/racha',
       routes: {
         '/': (context) => const RecopilationScreen(),
         '/login': (context) => const LoginScreen(),
         '/register': (context) => const RegisterScreen(),
         '/home': (context) => const HomeScreen(),
         '/recopilation': (context) => const RecopilationScreen(),
-        '/racha': (context) => const NewScreen(),
-        '/rachaDos': (context) => const RachaCompletaScreen(),
-        '/default': (context) => const DefaultScreen()
+        //'/racha': (context) => const NewScreen(),
+        '/racha': (context) => const RachaCompletaScreen(),
+        '/default': (context) => const DefaultScreen(),
+        '/alimentos': (context) => const AlimentosScreen(),
+        '/dietas': (context) => const DietaSemanalScreen(),
       },
     );
   }

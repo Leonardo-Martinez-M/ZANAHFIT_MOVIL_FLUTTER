@@ -9,7 +9,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  String _userEmail = '';
+  String _userEmail = 'Leonardo';
 
   @override
   void initState() {
@@ -30,7 +30,8 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('Inicio'),
         centerTitle: true,
-        backgroundColor: const Color(0xFF33691E), // opcional: color verde ZanahFit
+        backgroundColor:
+            const Color(0xFF33691E), // opcional: color verde ZanahFit
       ),
       body: Center(
         child: Column(
@@ -41,10 +42,14 @@ class _HomeScreenState extends State<HomeScreen> {
               style: TextStyle(fontSize: 20),
             ),
             const SizedBox(height: 10),
-            Text(
-              _userEmail,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-            ),
+
+            /*Text(
+              userEmail.isNotEmpty ? userEmail : 'Usuario desconocido',
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+            )*/
           ],
         ),
       ),
