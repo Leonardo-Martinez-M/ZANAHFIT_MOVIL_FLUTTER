@@ -9,7 +9,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  String _userEmail = 'Leonardoo';
+  String _userEmail = 'Leonardo';
 
   @override
   void initState() {
