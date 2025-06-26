@@ -11,8 +11,14 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  String _userEmail = 'Cargando...';
+  String _userEmail = 'Leonardo';
 
+  @override
+  void initState() {
+    super.initState();
+    _loadUserEmail();
+  }
+  String _userEmail = 'Cargando...';
 
   @override
   Widget build(BuildContext context) {
