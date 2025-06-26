@@ -30,9 +30,15 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+<<<<<<< HEAD
+  # shared_preferences: ^2.2.0
+  flutter_svg: ^2.0.7  # Usa la versión más reciente compatible
+  health: ^13.1.0
+=======
   shared_preferences: ^2.2.0
   flutter_svg: ^2.0.10+1 # Or the latest stable version
   intl: ^0.18.1 # Usa la última versión disponible
+>>>>>>> 557041ad38667e43deb9680a7531c341890098f8
 
 
   # The following adds the Cupertino Icons font to your application.
@@ -73,11 +79,15 @@ flutter:
         - asset: assets/fonts/Barlow-Medium.ttf
   # To add assets to your application, add an assets section, like this:
   assets:
+<<<<<<< HEAD
+    - assets/zanahfitLogoX100.svg
+=======
     - assets/logo.png
     - assets/FOODS/ # Asegúrate de que esta línea esté presente y bien indentada
     - assets/ICONOS/Fire.svg
     - assets/ICONOS/Clock.svg
     - assets/ICONOS/Foot.svg
+>>>>>>> 557041ad38667e43deb9680a7531c341890098f8
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'home_screen.dart'; // Asegúrate de importar tu pantalla Home
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -13,14 +14,19 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
-  Future<void> _login() async {
-    final prefs = await SharedPreferences.getInstance();
-    final savedEmail = prefs.getString('email');
-    final savedPassword = prefs.getString('password');
+  void _login() {
+    // Ejemplo de valores "guardados" para validar el login
+    const validEmail = 'usuario@correo.com';
+    const validPassword = '123456';
 
-    if (_emailController.text == savedEmail &&
-        _passwordController.text == savedPassword) {
-      Navigator.pushReplacementNamed(context, '/recopilation'); // Reemplazar con tu ruta real
+    if (_emailController.text == validEmail &&
+        _passwordController.text == validPassword) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => HomeScreen(userEmail: _emailController.text),
+        ),
+      );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Correo o contraseña incorrectos')),
@@ -35,14 +41,22 @@ class _LoginScreenState extends State<LoginScreen> {
       body: Column(
         children: [
           const SizedBox(height: 60),
-          Image.asset('assets/logo.png', height: 100),
+          SvgPicture.asset(
+            'assets/zanahfitLogoX100.svg',
+            height: 100,
+          ),
           const SizedBox(height: 10),
           RichText(
             text: const TextSpan(
-              style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, fontFamily: 'Roboto'),
+              style: TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                  fontFamily: 'Roboto'),
               children: [
-                TextSpan(text: 'Zanah', style: TextStyle(color: Color(0xFFF47C20))),
-                TextSpan(text: 'Fit', style: TextStyle(color: Color(0xFF33691E))),
+                TextSpan(
+                    text: 'Zanah', style: TextStyle(color: Color(0xFFF47C20))),
+                TextSpan(
+                    text: 'Fit', style: TextStyle(color: Color(0xFF33691E))),
               ],
             ),
           ),
@@ -69,7 +83,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     const Align(
                       alignment: Alignment.centerLeft,
                       child: Text("Correo electrónico",
-                          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16)),
                     ),
                     const SizedBox(height: 5),
                     TextFormField(
@@ -85,7 +102,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     const Align(
                       alignment: Alignment.centerLeft,
                       child: Text("Contraseña",
-                          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16)),
                     ),
                     const SizedBox(height: 5),
                     TextFormField(
@@ -96,7 +116,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         hintStyle: const TextStyle(fontSize: 12),
                         suffixIcon: IconButton(
                           icon: Icon(
-                            _obscurePassword ? Icons.visibility : Icons.visibility_off,
+                            _obscurePassword
+                                ? Icons.visibility
+                                : Icons.visibility_off,
                             color: Colors.black,
                           ),
                           onPressed: () {
@@ -112,13 +134,16 @@ class _LoginScreenState extends State<LoginScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        const Text('¿No tienes una cuenta?', style: TextStyle(color: Colors.black)),
+                        const Text('¿No tienes una cuenta?',
+                            style: TextStyle(color: Colors.black)),
                         TextButton(
                           onPressed: () {
                             Navigator.pushNamed(context, '/register');
                           },
                           child: const Text('Regístrate',
-                              style: TextStyle(decoration: TextDecoration.underline, color: Color(0xFF476A39))),
+                              style: TextStyle(
+                                  decoration: TextDecoration.underline,
+                                  color: Color(0xFF476A39))),
                         ),
                       ],
                     ),
@@ -129,10 +154,13 @@ class _LoginScreenState extends State<LoginScreen> {
                         onPressed: _login,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFF33691E),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(50)),
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(50)),
                           padding: const EdgeInsets.symmetric(vertical: 16),
                         ),
-                        child: const Text('INICIAR SESIÓN', style: TextStyle(fontSize: 16, color: Colors.white)),
+                        child: const Text('INICIAR SESIÓN',
+                            style:
+                                TextStyle(fontSize: 16, color: Colors.white)),
                       ),
                     ),
                     const SizedBox(height: 20),
@@ -142,7 +170,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 8.0),
                           child: Text("o continuar con",
-                              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold)),
                         ),
                         Expanded(child: Divider(color: Colors.white)),
                       ],
@@ -151,7 +181,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     const Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        // Agrega tus íconos aquí si es necesario
+                        // Aquí puedes agregar iconos sociales si lo deseas
                       ],
                     ),
                   ],

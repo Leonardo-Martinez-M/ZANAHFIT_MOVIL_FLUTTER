@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'login_screen.dart'; // Asegúrate de importar o tener definida la pantalla de login
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -13,7 +14,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
-  Future<void> _register() async {
+  void _register() {
     final email = _emailController.text.trim();
     final password = _passwordController.text.trim();
 
@@ -24,15 +25,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
 
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('email', email);
-    await prefs.setString('password', password);
-
+    // Aquí podrías guardar los datos en una base de datos o enviar a backend
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Registro exitoso')),
     );
 
-    Navigator.pushReplacementNamed(context, '/login');
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const LoginScreen(),
+      ),
+    );
   }
 
   @override
@@ -42,7 +45,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       body: Column(
         children: [
           const SizedBox(height: 60),
-          Image.asset('assets/logo.png', height: 100),
+          SvgPicture.asset('assets/zanahfitLogoX100.svg', height: 100),
           const SizedBox(height: 10),
           RichText(
             text: const TextSpan(
@@ -122,7 +125,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         const Text('¿Ya tienes una cuenta?', style: TextStyle(color: Colors.black)),
                         TextButton(
                           onPressed: () {
-                            Navigator.pushNamed(context, '/login');
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (_) => const LoginScreen()),
+                            );
                           },
                           child: const Text('Iniciar sesión',
                               style: TextStyle(decoration: TextDecoration.underline, color: Color(0xFF476A39))),
@@ -155,9 +161,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ],
                     ),
                     const SizedBox(height: 10),
-                    Row(
+                    const Row(
                       mainAxisAlignment: MainAxisAlignment.center,
-                      children: const [
+                      children: [
                         // Aquí puedes añadir iconos sociales si deseas
                       ],
                     ),
