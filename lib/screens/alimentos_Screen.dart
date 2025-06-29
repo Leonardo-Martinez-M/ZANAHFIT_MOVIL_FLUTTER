@@ -71,6 +71,22 @@ class AlimentosScreen extends StatelessWidget {
                         name: 'Verduras',
                         kcal: '115kcal',
                         imageUrl: 'assets/FOODS/food4.png'),
+                    CustomFoodCard(
+                        name: 'Ensalada',
+                        kcal: '120kcal',
+                        imageUrl: 'assets/FOODS/food1.png'),
+                    CustomFoodCard(
+                        name: 'Huevos',
+                        kcal: '130kcal',
+                        imageUrl: 'assets/FOODS/food2.png'),
+                    CustomFoodCard(
+                        name: 'Carne',
+                        kcal: '110kcal',
+                        imageUrl: 'assets/FOODS/food3.png'),
+                    CustomFoodCard(
+                        name: 'Verduras',
+                        kcal: '115kcal',
+                        imageUrl: 'assets/FOODS/food4.png'),
                   ],
                 ),
               ),

@@ -1,8 +1,13 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
+//import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+//import 'package:zanah/main.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:zanah/components/custom_Cabecera.dart';
 import 'package:zanah/components/custom_Circulo.dart';
 import 'package:zanah/components/custom_Grafica.dart';
 import 'package:zanah/components/custom_Navbar.dart';
+import 'package:zanah/components/custom_Notificacion_Service.dart';
 
 class RachaCompletaScreen extends StatefulWidget {
   const RachaCompletaScreen({super.key});
@@ -12,26 +17,58 @@ class RachaCompletaScreen extends StatefulWidget {
 }
 
 class _RachaCompletaScreenState extends State<RachaCompletaScreen> {
+  //Se inicilizan los valores en 0
   int _tiempo = 0;
   int _distancia = 0;
   int _calorias = 0;
   String _userName = 'Leonardo';
   int _metaSemanalPasos = 0;
+  String _estadisticasMensaje = 'Aun no contamos con tus estadísticas';
 
+  Timer? _timer; // Para controlar el temporizador
+
+//Funcion que carga los datos despues de 60 segundos
   @override
   void initState() {
     super.initState();
-    _cargarDatosActividad();
+    _requestNotificationPermission();
+    _timer = Timer(const Duration(seconds: 60), () {
+      _cargarDatosActividad();
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel(); // Cancelar el temporizador para evitar fugas de memoria
+    super.dispose();
+  }
+
+  // Función para solicitar permiso de notificaciones (específico para Android 13+)
+  Future<void> _requestNotificationPermission() async {
+    if (await Permission.notification.request().isDenied) {
+      debugPrint("Permiso de notificación denegado.");
+    }
   }
 
   void _cargarDatosActividad() {
     setState(() {
-      _tiempo = 75;
-      _distancia = 7;
-      _calorias = 450;
-      _userName = 'Leo';
+      _tiempo = 5;
+      _distancia = 500;
+      _calorias = 50;
+      _userName = 'Leonardo';
       _metaSemanalPasos = 10000;
     });
+
+    if (_distancia > 0) {
+      _estadisticasMensaje = '¡Tus últimas estadísticas ya están disponibles!';
+    } else {
+      _estadisticasMensaje = '¡Aun no contamos con tus estadísticas!';
+    }
+
+    // Lógica para enviar notificación si la distancia supera los 400 pasos.
+    if (_distancia > 400) {
+      CustomNotificacionService.showDistanceNotification();
+    }
   }
 
   @override
@@ -76,8 +113,8 @@ class _RachaCompletaScreenState extends State<RachaCompletaScreen> {
                 ),
               ),
               const SizedBox(height: 4),
-              const Text(
-                'Aun no contamos con tus estadísticas',
+              Text(
+                _estadisticasMensaje,
                 style: TextStyle(fontSize: 14, fontFamily: 'Barlow'),
               ),
               const SizedBox(height: 20),
@@ -91,7 +128,7 @@ class _RachaCompletaScreenState extends State<RachaCompletaScreen> {
                             .local_fire_department, // Icono de fuego de Material Design
                         color: Color.fromARGB(255, 255, 255,
                             255), // Usando el iconColor de StatCard
-                        size: 40, // Tamaño del icono
+                        size: 35, // Tamaño del icono
                       ),
                       title: 'Calorías',
                       value: '$_calorias kcal',
@@ -108,7 +145,7 @@ class _RachaCompletaScreenState extends State<RachaCompletaScreen> {
                             .directions_walk, // Icono de pasos de Material Design
                         color: Color.fromARGB(
                             255, 34, 31, 26), // Usando el iconColor de StatCard
-                        size: 40, // Tamaño del icono
+                        size: 35, // Tamaño del icono
                       ),
                       title: 'Distancia',
                       value: '$_distancia pasos',
@@ -125,7 +162,7 @@ class _RachaCompletaScreenState extends State<RachaCompletaScreen> {
                             .access_time_filled, // Icono de reloj de Material Design
                         color: Color.fromARGB(255, 255, 255,
                             255), // Usando el iconColor de StatCard
-                        size: 40, // Tamaño del icono
+                        size: 35, // Tamaño del icono
                       ),
                       title: 'Tiempo',
                       value: '$_tiempo minutos',
@@ -173,7 +210,7 @@ class _RachaCompletaScreenState extends State<RachaCompletaScreen> {
                 height: 200,
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: const Color.fromARGB(255, 243, 165, 64),
+                  color: const Color.fromRGBO(161, 136, 127, 1.0),
                   borderRadius: BorderRadius.circular(20),
                   boxShadow: const [
                     BoxShadow(
@@ -206,8 +243,7 @@ class StatCard extends StatelessWidget {
   final String title;
   final String value;
   final Color bgColor;
-  final Color
-      iconColor; // Este color se pasa a los hijos del icono si es un Icon o SvgPicture
+  final Color iconColor;
   final Color textColor;
 
   const StatCard({
@@ -250,7 +286,7 @@ class StatCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               icon, // Se renderiza directamente el Widget que se le pasa
-              const SizedBox(width: 15),
+              const SizedBox(width: 5),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -258,10 +294,10 @@ class StatCard extends StatelessWidget {
                     title,
                     style: TextStyle(
                         fontWeight: FontWeight.bold,
-                        fontSize: 13,
+                        fontSize: 10,
                         color: textColor),
                   ),
-                  Text(value, style: TextStyle(fontSize: 11, color: textColor)),
+                  Text(value, style: TextStyle(fontSize: 8, color: textColor)),
                 ],
               ),
             ],

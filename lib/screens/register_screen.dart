@@ -49,10 +49,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
           const SizedBox(height: 10),
           RichText(
             text: const TextSpan(
-              style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, fontFamily: 'Roboto'),
+              style: TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                  fontFamily: 'Roboto'),
               children: [
-                TextSpan(text: 'Zanah', style: TextStyle(color: Color(0xFFF47C20))),
-                TextSpan(text: 'Fit', style: TextStyle(color: Color(0xFF33691E))),
+                TextSpan(
+                    text: 'Zanah', style: TextStyle(color: Color(0xFFF47C20))),
+                TextSpan(
+                    text: 'Fit', style: TextStyle(color: Color(0xFF33691E))),
               ],
             ),
           ),
@@ -79,7 +84,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     const Align(
                       alignment: Alignment.centerLeft,
                       child: Text("Correo electrónico",
-                          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16)),
                     ),
                     const SizedBox(height: 5),
                     TextFormField(
@@ -95,7 +103,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     const Align(
                       alignment: Alignment.centerLeft,
                       child: Text("Contraseña",
-                          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16)),
                     ),
                     const SizedBox(height: 5),
                     TextFormField(
@@ -106,7 +117,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         hintStyle: const TextStyle(fontSize: 12),
                         suffixIcon: IconButton(
                           icon: Icon(
-                            _obscurePassword ? Icons.visibility : Icons.visibility_off,
+                            _obscurePassword
+                                ? Icons.visibility
+                                : Icons.visibility_off,
                             color: Colors.black,
                           ),
                           onPressed: () {
@@ -122,16 +135,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        const Text('¿Ya tienes una cuenta?', style: TextStyle(color: Colors.black)),
+                        const Text('¿Ya tienes una cuenta?',
+                            style: TextStyle(color: Colors.black)),
                         TextButton(
                           onPressed: () {
                             Navigator.push(
                               context,
-                              MaterialPageRoute(builder: (_) => const LoginScreen()),
+                              MaterialPageRoute(
+                                  builder: (_) => const LoginScreen()),
                             );
                           },
                           child: const Text('Iniciar sesión',
-                              style: TextStyle(decoration: TextDecoration.underline, color: Color(0xFF476A39))),
+                              style: TextStyle(
+                                  decoration: TextDecoration.underline,
+                                  color: Color(0xFF476A39))),
                         ),
                       ],
                     ),
@@ -142,10 +159,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         onPressed: _register,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFF33691E),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(50)),
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(50)),
                           padding: const EdgeInsets.symmetric(vertical: 16),
                         ),
-                        child: const Text('REGISTRARME', style: TextStyle(fontSize: 16, color: Colors.white)),
+                        child: const Text('REGISTRARME',
+                            style:
+                                TextStyle(fontSize: 16, color: Colors.white)),
                       ),
                     ),
                     const SizedBox(height: 20),
@@ -155,7 +175,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 8.0),
                           child: Text("o continuar con",
-                              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold)),
                         ),
                         Expanded(child: Divider(color: Colors.white)),
                       ],
