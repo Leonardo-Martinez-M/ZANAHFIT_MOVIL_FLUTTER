@@ -14,7 +14,7 @@ class DietaSemanalScreen extends StatelessWidget {
     final List<CustomIngredientes> dietMeals = [
       CustomIngredientes(
         date: DateFormat('EEEE d \'de\' MMMM', 'es')
-            .format(DateTime(2025, 6, 20)), // Lunes 20 de Junio
+            .format(DateTime(2025, 6, 21)), // Lunes 20 de Junio
         mealType: 'Desayuno',
         imageUrl: 'assets/FOODS/food1.png', // Asegúrate de tener esta imagen
         totalKcal: 120,
