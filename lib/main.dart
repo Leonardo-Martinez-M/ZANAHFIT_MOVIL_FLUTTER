@@ -5,8 +5,10 @@ import 'package:zanah/screens/Luna_Screen.dart';
 import 'package:zanah/screens/alimentos_Screen.dart';
 import 'package:zanah/screens/default_screen.dart';
 import 'package:zanah/screens/dieta_semanal_Screen.dart';
+import 'package:zanah/screens/login_screen.dart';
 import 'package:zanah/screens/racha_completa_screen.dart';
 import 'package:zanah/screens/recopilation_screen.dart';
+import 'package:zanah/screens/register_screen.dart';
 import 'package:zanah/screens/splash_screen.dart';
 
 // 1. Crear una instancia global del plugin de notificaciones
@@ -76,18 +78,15 @@ class MyApp extends StatelessWidget {
       initialRoute: '/splash_screen',
       routes: {
         '/': (context) => const RecopilationScreen(),
-        // '/login': (context) => const LoginScreen(),
-        // '/register': (context) => const RegisterScreen(),
-        '/splash_creen': (context) => const SplashScreen(),
-        // '/home': (context) => const HomeScreen(),
+        '/login': (context) => const LoginScreen(),
+        '/register': (context) => const RegisterScreen(),
+        '/splash_screen': (context) => const SplashScreen(),
         '/recopilation': (context) => const RecopilationScreen(),
-        // '/racha': (context) => const NewScreen()
-        //'/racha': (context) => const NewScreen(),
+        '/luna': (context) => const LunaScreen(),
         '/racha': (context) => const RachaCompletaScreen(),
         '/default': (context) => const DefaultScreen(),
         '/alimentos': (context) => const AlimentosScreen(),
         '/dietas': (context) => const DietaSemanalScreen(),
-        '/luna': (context) => const LunaScreen(),
       },
     );
   }

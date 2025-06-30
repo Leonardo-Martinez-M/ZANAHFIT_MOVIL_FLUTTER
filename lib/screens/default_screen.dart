@@ -11,22 +11,22 @@ class DefaultScreen extends StatelessWidget {
     print(
         'DefaultScreen: Construyendo la pantalla para prueba de visibilidad SVG...');
 
-    return Scaffold(
-        backgroundColor: const Color(0xFFF6D7A9),
+    return const Scaffold(
+        backgroundColor: Color(0xFFF6D7A9),
 
         // CUERPO PRINCIPAL
         body: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Cabecera
-                const CustomCabecera(userName: 'LEO'),
+                CustomCabecera(userName: 'LEO'),
 
-                const SizedBox(height: 20),
+                SizedBox(height: 20),
 
-                const Text.rich(
+                Text.rich(
                   TextSpan(
                     children: [
                       TextSpan(
@@ -41,13 +41,13 @@ class DefaultScreen extends StatelessWidget {
                   ),
                 ),
 
-                const SizedBox(height: 20),
+                SizedBox(height: 20),
 
-                const SizedBox(height: 20),
+                SizedBox(height: 20),
               ],
             ),
           ),
         ),
-        bottomNavigationBar: const CustomBottomNavBar());
+        bottomNavigationBar: CustomBottomNavBar());
   }
 }

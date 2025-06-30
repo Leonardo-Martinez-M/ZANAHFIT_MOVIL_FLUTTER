@@ -47,15 +47,12 @@ class CustomBottomNavBar extends StatelessWidget {
               icon = Icons.local_dining;
               break;
             case 1:
-              icon = Icons.bedtime;
               icon = Icons.nightlight;
               break;
             case 2:
               icon = Icons.local_fire_department;
               break;
             case 3:
-              icon = Icons.calendar_today;
-              break;
               icon = Icons.face;
               break;
             //case 4:
