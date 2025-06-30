@@ -16,8 +16,8 @@ class CustomHrsdreams extends StatelessWidget {
           minWidth: 200,
           maxWidth: MediaQuery.of(context).size.width * 0.85, 
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-        margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+        padding: const EdgeInsets.fromLTRB(8, 10, 8, 20), // left, top, right, bottom
+        margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
         decoration: BoxDecoration(
           color: const Color.fromARGB(255, 65, 65, 65),
           borderRadius: BorderRadius.circular(25),

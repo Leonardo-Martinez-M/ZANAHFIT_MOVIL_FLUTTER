@@ -84,7 +84,7 @@ class CustomDiasdreems extends StatelessWidget {
           return Column(
             children: [
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: Alignment(-0.8, 0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -101,31 +101,33 @@ class CustomDiasdreems extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 10),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: List.generate(days.length, (dayIndex) {
-                  return Container(
-                    width: 30,
-                    height: 30,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: getDayColor(weekIndex, dayIndex),
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: Text(
-                      days[dayIndex],
-                      style: TextStyle(
-                        color: getDayColor(weekIndex, dayIndex) == Color.fromRGBO(155, 155, 154, 0.6) 
-                            ? Colors.black  // Texto negro para días pasados (gris claro)
-                            : Colors.white, // Texto blanco para otros días
-                        fontFamily: 'Anton',
-                        fontSize: 14, 
-                        fontWeight: FontWeight.normal,
-                      ),
-                    ),
-                  );
-                }),
-              ),
+              Wrap(
+  spacing: 14, // Espacio horizontal entre elementos
+  runSpacing: 4, // Espacio vertical si se crean múltiples filas
+  alignment: WrapAlignment.center, // Centrar los elementos
+  children: List.generate(days.length, (dayIndex) {
+    return Container(
+      width: 45,
+      height: 45,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: getDayColor(weekIndex, dayIndex),
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Text(
+        days[dayIndex],
+        style: TextStyle(
+          color: getDayColor(weekIndex, dayIndex) == Color.fromRGBO(155, 155, 154, 0.6) 
+              ? Colors.black  // Texto negro para días pasados (gris claro)
+              : Colors.white, // Texto blanco para otros días
+          fontFamily: 'Anton',
+          fontSize: 18, 
+          fontWeight: FontWeight.normal,
+        ),
+      ),
+    );
+  }),
+),
               const SizedBox(height: 20),
             ],
           );
