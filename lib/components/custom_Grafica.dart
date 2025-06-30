@@ -40,9 +40,10 @@ class CustomGrafica extends StatelessWidget {
 
   List<BarChartGroupData> _getBarGroups() {
     return [
-      _barGroup(0, calorias.toDouble(), Colors.orange),
-      _barGroup(1, tiempo.toDouble(), Colors.green),
-      _barGroup(2, distancia.toDouble(), Colors.yellow),
+      _barGroup(0, calorias.toDouble(), const Color.fromARGB(255, 185, 86, 31)),
+      _barGroup(
+          1, distancia.toDouble(), const Color.fromARGB(255, 243, 165, 64)),
+      _barGroup(2, tiempo.toDouble(), const Color.fromARGB(255, 71, 106, 57)),
     ];
   }
 
@@ -52,7 +53,7 @@ class CustomGrafica extends StatelessWidget {
       barRods: [
         BarChartRodData(
           toY: y,
-          width: 22,
+          width: 30,
           color: color,
           borderRadius: BorderRadius.circular(8),
         ),
@@ -72,10 +73,10 @@ class CustomGrafica extends StatelessWidget {
         label = 'Calorías';
         break;
       case 1:
-        label = 'Tiempo';
+        label = 'Distancia';
         break;
       case 2:
-        label = 'Distancia';
+        label = 'Tiempo';
         break;
       default:
         label = '';

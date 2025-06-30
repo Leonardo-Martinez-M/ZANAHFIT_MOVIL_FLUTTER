@@ -115,16 +115,16 @@ class _RecopilationScreenState extends State<RecopilationScreen> {
                 "Por favor verifica antes de mandar los datos",
                 textAlign: TextAlign.center,
               ),
-              SizedBox(
+              const SizedBox(
                 height: 40.0,
               ),
               // Botón continuar
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: () {
-                    // Aquí podrías hacer validaciones o navegar a otra pantalla
-                  },
+                   onPressed: () {
+                            Navigator.pushNamed(context, '/racha');
+                          },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFFE48124),
                     shape: RoundedRectangleBorder(
