@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:zanah/screens/Luna_Screen.dart';
 import 'package:zanah/screens/alimentos_Screen.dart';
 import 'package:zanah/screens/default_screen.dart';
 import 'package:zanah/screens/dieta_semanal_Screen.dart';
@@ -38,6 +39,7 @@ class MyApp extends StatelessWidget {
         '/default': (context) => const DefaultScreen(),
         '/alimentos': (context) => const AlimentosScreen(),
         '/dietas': (context) => const DietaSemanalScreen(),
+        '/luna': (context) => const LunaScreen(),
       },
     );
   }

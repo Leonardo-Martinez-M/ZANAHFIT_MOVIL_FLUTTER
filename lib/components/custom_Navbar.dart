@@ -26,15 +26,12 @@ class CustomBottomNavBar extends StatelessWidget {
               Navigator.pushReplacementNamed(context, '/alimentos');
               break;
             case 1:
-              Navigator.pushReplacementNamed(context, '/default');
+              Navigator.pushReplacementNamed(context, '/luna');
               break;
             case 2:
               Navigator.pushReplacementNamed(context, '/racha');
               break;
             case 3:
-              Navigator.pushReplacementNamed(context, '/default');
-              break;
-            case 4:
               Navigator.pushReplacementNamed(context, '/default');
               break;
           }
@@ -46,16 +43,13 @@ class CustomBottomNavBar extends StatelessWidget {
               icon = Icons.local_fire_department;
               break;
             case 1:
-              icon = Icons.nights_stay;
+              icon = Icons.bedtime;
               break;
             case 2:
               icon = Icons.home;
               break;
             case 3:
               icon = Icons.calendar_today;
-              break;
-            case 4:
-              icon = Icons.fitness_center;
               break;
             default:
               icon = Icons.help;
