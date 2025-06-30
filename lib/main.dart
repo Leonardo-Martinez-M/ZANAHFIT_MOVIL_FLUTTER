@@ -84,7 +84,7 @@ class MyApp extends StatelessWidget {
         '/recopilation': (context) => const RecopilationScreen(),
         '/luna': (context) => const LunaScreen(),
         '/racha': (context) => const RachaCompletaScreen(),
-        '/default': (context) => const DefaultScreen(),
+        '/default': (context) =>  DefaultScreen(),
         '/alimentos': (context) => const AlimentosScreen(),
         '/dietas': (context) => const DietaSemanalScreen(),
       },

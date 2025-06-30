@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -33,7 +34,10 @@ class _SplashScreenState extends State<SplashScreen> {
           Center(
             child: Column(
               children: [
-                Image.asset('assets/logo.png'),
+                  SvgPicture.asset(
+            'assets/zanahfitLogoX100.svg',
+            height: 300,
+          ),
                 const SizedBox(height: 20),
                 RichText(
                   text: const TextSpan(

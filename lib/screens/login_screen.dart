@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'home_screen.dart'; // Asegúrate de importar tu pantalla Home
+
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:zanah/screens/recopilation_screen.dart';
+import 'package:zanah/screens/register_screen.dart';
+
+import 'home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -14,17 +19,19 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
-  void _login() {
-    // Ejemplo de valores "guardados" para validar el login
-    const validEmail = 'usuario@correo.com';
-    const validPassword = '123456';
+  void _login() async {
+    final prefs = await SharedPreferences.getInstance();
+    final savedEmail = prefs.getString('user_email');
+    final savedPassword = prefs.getString('user_password');
 
-    if (_emailController.text == validEmail &&
-        _passwordController.text == validPassword) {
+    final enteredEmail = _emailController.text.trim();
+    final enteredPassword = _passwordController.text.trim();
+
+    if (enteredEmail == savedEmail && enteredPassword == savedPassword) {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => HomeScreen(userEmail: _emailController.text),
+          builder: (context) => RecopilationScreen(),
         ),
       );
     } else {
@@ -138,7 +145,11 @@ class _LoginScreenState extends State<LoginScreen> {
                             style: TextStyle(color: Colors.black)),
                         TextButton(
                           onPressed: () {
-                            Navigator.pushNamed(context, '/register');
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (_) => const RegisterScreen()),
+                            );
                           },
                           child: const Text('Regístrate',
                               style: TextStyle(
@@ -162,27 +173,6 @@ class _LoginScreenState extends State<LoginScreen> {
                             style:
                                 TextStyle(fontSize: 16, color: Colors.white)),
                       ),
-                    ),
-                    const SizedBox(height: 20),
-                    const Row(
-                      children: [
-                        Expanded(child: Divider(color: Colors.white)),
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 8.0),
-                          child: Text("o continuar con",
-                              style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold)),
-                        ),
-                        Expanded(child: Divider(color: Colors.white)),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    const Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        // Aquí puedes agregar iconos sociales si lo deseas
-                      ],
                     ),
                   ],
                 ),

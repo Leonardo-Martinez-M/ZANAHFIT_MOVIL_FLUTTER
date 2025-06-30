@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'login_screen.dart'; // Asegúrate de importar o tener definida la pantalla de login
+import 'package:shared_preferences/shared_preferences.dart';
+import 'login_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -14,7 +15,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
-  void _register() {
+  void _register() async {
     final email = _emailController.text.trim();
     final password = _passwordController.text.trim();
 
@@ -25,16 +26,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
 
-    // Aquí podrías guardar los datos en una base de datos o enviar a backend
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('user_email', email);
+    await prefs.setString('user_password', password);
+
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Registro exitoso')),
     );
 
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(
-        builder: (context) => const LoginScreen(),
-      ),
+      MaterialPageRoute(builder: (context) => const LoginScreen()),
     );
   }
 
@@ -167,27 +169,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             style:
                                 TextStyle(fontSize: 16, color: Colors.white)),
                       ),
-                    ),
-                    const SizedBox(height: 20),
-                    const Row(
-                      children: [
-                        Expanded(child: Divider(color: Colors.white)),
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 8.0),
-                          child: Text("o continuar con",
-                              style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold)),
-                        ),
-                        Expanded(child: Divider(color: Colors.white)),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    const Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        // Aquí puedes añadir iconos sociales si deseas
-                      ],
                     ),
                   ],
                 ),

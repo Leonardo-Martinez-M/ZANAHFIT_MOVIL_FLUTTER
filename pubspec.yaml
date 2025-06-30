@@ -45,6 +45,10 @@ dev_dependencies:
     sdk: flutter
   flutter_launcher_icons: ^0.13.1 # ← aquí debe ir
 
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/zanahfitLogo.png"
 
 #Dependencia para cambiar icono de la app
 flutter_launcher_icons:

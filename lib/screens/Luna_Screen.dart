@@ -25,7 +25,7 @@ class LunaScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 // Cabecera
-                const CustomCabecera(userName: 'Nathan'),
+                const CustomCabecera(userName: 'Leonardo'),
 
                 const SizedBox(height: 20),
 
