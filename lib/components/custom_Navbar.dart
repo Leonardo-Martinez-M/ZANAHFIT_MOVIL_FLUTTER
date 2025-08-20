@@ -27,7 +27,7 @@ class CustomBottomNavBar extends StatelessWidget {
               Navigator.pushReplacementNamed(context, '/alimentos');
               break;
             case 1:
-              Navigator.pushReplacementNamed(context, '/default');
+              Navigator.pushReplacementNamed(context, '/luna');
               break;
             case 2:
               Navigator.pushReplacementNamed(context, '/racha');

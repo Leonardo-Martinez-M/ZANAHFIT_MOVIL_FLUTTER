@@ -96,10 +96,10 @@ class AlimentosScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(
                     horizontal:
-                        60.0), // Puedes ajustar este padding si lo necesitas
+                        30.0), // Puedes ajustar este padding si lo necesitas
                 child: const CustomRecomendacion(),
               ),
-              const SizedBox(height: 25), // Ajustado el SizedBox a 25
+              const SizedBox(height: 55), // Ajustado el SizedBox a 25
               Padding(
                 padding: const EdgeInsets.symmetric(
                     horizontal:

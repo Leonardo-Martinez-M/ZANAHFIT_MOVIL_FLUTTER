@@ -30,7 +30,7 @@ class _RachaCompletaScreenState extends State<RachaCompletaScreen> {
   void initState() {
     super.initState();
     _requestNotificationPermission();
-    _timer = Timer(const Duration(seconds: 60), () {
+    _timer = Timer(const Duration(seconds: 30), () {
       _cargarDatosActividad();
     });
   }

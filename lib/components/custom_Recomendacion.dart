@@ -6,7 +6,7 @@ class CustomRecomendacion extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 16),
       decoration: BoxDecoration(
         color: const Color.fromARGB(255, 243, 165, 64),
         borderRadius: BorderRadius.circular(20),
