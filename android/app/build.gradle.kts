@@ -8,17 +8,16 @@ plugins {
 android {
     namespace = "com.example.zanahfit"
     compileSdk = flutter.compileSdkVersion
-    // LÍNEA ELIMINADA: minSdkVersion 28
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11 // Mantenemos VERSION_11 como lo tienes
-        targetCompatibility = JavaVersion.VERSION_11 // Mantenemos VERSION_11 como lo tienes
-        // Habilita desugaring para compatibilidad con características modernas de Java
+        sourceCompatibility = JavaVersion.VERSION_11 
+        targetCompatibility = JavaVersion.VERSION_11 
+        // Se habilita desugaring para compatibilidad con características modernas de Java
         isCoreLibraryDesugaringEnabled = true
     }
 
     kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString() // Asegúrate que coincida con JavaVersion.VERSION_11
+        jvmTarget = JavaVersion.VERSION_11.toString()
     }
 
     defaultConfig {

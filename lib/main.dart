@@ -16,17 +16,10 @@ final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
 
 // 2. FUNCIÓN ESTATICA / DE NIVEL SUPERIOR PARA MANEJAR NOTIFICACIONES EN SEGUNDO PLANO
-// ¡Esto es CRUCIAL para el error que estás viendo!
-// Debe ser una función de nivel superior (fuera de cualquier clase) o estática.
-@pragma(
-    'vm:entry-point') // Anotación necesaria para que Flutter pueda encontrarla en segundo plano
+@pragma('vm:entry-point')
 void notificationBackgroundHandler(NotificationResponse notificationResponse) {
-  // Aquí puedes manejar la lógica cuando el usuario interactúa con una notificación
-  // mientras la aplicación está en segundo plano o terminada.
   debugPrint(
       'Notificación de fondo tocada con payload: ${notificationResponse.payload}');
-  // Evita operaciones complejas que dependan del contexto del widget aquí,
-  // ya que la aplicación podría no estar completamente inicializada.
 }
 
 // 3. Función para inicializar las notificaciones
@@ -84,7 +77,7 @@ class MyApp extends StatelessWidget {
         '/recopilation': (context) => const RecopilationScreen(),
         '/luna': (context) => const LunaScreen(),
         '/racha': (context) => const RachaCompletaScreen(),
-        '/default': (context) =>  DefaultScreen(),
+        '/default': (context) => DefaultScreen(),
         '/alimentos': (context) => const AlimentosScreen(),
         '/dietas': (context) => const DietaSemanalScreen(),
       },
